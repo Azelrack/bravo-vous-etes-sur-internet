@@ -1,19 +1,20 @@
 ﻿{
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Bravo, vous êtes sur internet",
-  "version": "1.1.0",
-
-  "description": "Vous félicite à chaque lancement de votre navigateur d'être sur internet.",
-  
+  "version": "1.2.0",
+  "description": "Vous félicite d'être sur internet, à chaque lancement de votre navigateur.",
   "icons": {
     "48": "icon.png"
   },
-
-  "background":{
-      "scripts": ["bravo.js"]
-    },
-	
+  "permissions": ["offscreen"],
+  "background": {
+    "service_worker": "bravo.js",
+    "type": "module"
+  },
   "web_accessible_resources": [
-	  "bravo.wav"
-	]
+    {
+      "resources": ["bravo.wav"],
+      "matches": ["*://*/*"]
+    }
+  ]
 }
